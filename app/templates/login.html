@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KitchenWala | Login</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="login-body">
+  <main class="login-shell">
+    <section class="login-left">
+      <div class="brand-video-wrap">
+        <video class="login-logo-video" autoplay muted loop playsinline poster="/static/assets/logo.png">
+          <source src="/static/assets/logo.mp4" type="video/mp4" />
+        </video>
+        <img class="login-logo-img" src="/static/assets/logo.png" alt="KitchenWala logo" onerror="this.style.display='none'" />
+      </div>
+      <div class="left-pill">Food Safety Monitoring System</div>
+    </section>
+
+    <section class="login-right">
+      <form class="login-card" method="post" action="/login" autocomplete="off">
+        <div class="admin-badge">Restricted Admin Console</div>
+        <h1>Sign in to continue</h1>
+        <p class="login-subtitle">Access detection modes, real-time monitoring, uploaded video analysis, evidence screenshots and compliance records.</p>
+
+        {% if error %}
+        <div class="login-error">{{ error }}</div>
+        {% endif %}
+
+        <label for="username">Admin Username</label>
+        <input id="username" name="username" type="text" placeholder="Enter your username" required />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter your password" required />
+
+        <button type="submit">Access Dashboard</button>
+        <p class="login-note">Protected monitoring area. Authorized personnel only.</p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

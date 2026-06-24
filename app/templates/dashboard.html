@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KitchenWala | Monitoring Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="dash-body">
+  <header class="topbar">
+    <div class="top-brand">
+      <div class="brand-mark">KW</div>
+      <div>
+        <h1>KitchenWala AI</h1>
+        <span>AI-assisted PPE & phone-use compliance</span>
+      </div>
+    </div>
+
+    <div class="status-pill"><span id="clock">00:00:00</span><i id="statusDot"></i><b id="statusText">Ready</b></div>
+
+    <div class="control-strip">
+      <label class="control-btn file-btn">Image<input id="imageInput" type="file" accept="image/*" hidden /></label>
+      <label class="control-btn file-btn">Choose Video<input id="videoInput" type="file" accept="video/*" hidden /></label>
+      <button id="runVideoBtn" class="control-btn">Run Video</button>
+      <button id="webcamBtn" class="control-btn primary">Webcam</button>
+      <button id="stopBtn" class="control-btn danger">Stop</button>
+      <a class="control-btn" href="/api/download_csv">Download CSV</a>
+      <a class="control-btn danger" href="/logout">Logout</a>
+    </div>
+  </header>
+
+  <main class="single-dashboard">
+    <section class="main-camera-zone">
+      <article class="single-cam-card active" id="cam1Card">
+        <div class="cam-head">
+          <div>
+            <h2>LIVE ANALYSIS</h2>
+            <p id="cam1Status">Waiting for source</p>
+          </div>
+          <button id="fullscreenBtn" class="mini-btn">Full Screen</button>
+        </div>
+
+        <div class="cam-view single-view">
+          <img id="cam1Image" alt="Processed PPE detection feed" />
+          <video id="hiddenWebcam" autoplay muted playsinline></video>
+          <div id="cam1Placeholder" class="cam-placeholder">
+            Upload an image, run a video, or start webcam
+          </div>
+        </div>
+
+        <div class="cam-footer single-footer">
+          <span>CAM 1</span>
+          <strong id="cam1ViolationText">No active feed</strong>
+        </div>
+      </article>
+    </section>
+
+    <aside class="right-rail">
+      <section class="metrics-grid">
+        <div class="metric-card"><span>People Detected</span><strong id="peopleCount">0</strong></div>
+        <div class="metric-card safe"><span>Compliant Workers</span><strong id="compliantCount">0</strong></div>
+        <div class="metric-card alert"><span>Active Violations</span><strong id="activeViolations">0</strong></div>
+        <div class="metric-card alert"><span>Phone Violations</span><strong id="phoneViolations">0</strong></div>
+      </section>
+
+      <section class="chart-card compact-chart">
+        <h3>Violations by Type</h3>
+        <canvas id="donutCanvas" width="280" height="180"></canvas>
+      </section>
+
+      <section class="chart-card compact-chart">
+        <h3>Active Violations</h3>
+        <canvas id="barCanvas" width="420" height="180"></canvas>
+      </section>
+    </aside>
+
+    <section class="log-card single-log">
+      <div class="log-head"><h3>Detection Log</h3><span id="logCount">0 entries</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Camera</th><th>Worker ID</th><th>Violation Type</th><th>Evidence</th></tr></thead>
+          <tbody id="logBody"><tr><td colspan="5">No confirmed violations yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
